@@ -1,10 +1,5 @@
 # Jaiandmarv
 
-create a love aniversary web animated JAIRA AND MARVIN THIS IS THE TEMPLATE
-
-
-
-https://birthdayp3.pages.dev/
 
 ## Development
 
