@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import memory4 from "@/assets/memory-4.jpg";
+import marv from "@/assets/marv.webp";
 
 interface AnniversaryStageProps {
   onNext: () => void;
@@ -71,12 +71,12 @@ export function AnniversaryStage({ onNext }: AnniversaryStageProps) {
           <div className="orb-ring -inset-1.5" />
           <div className="orb-ring -inset-3.5 [animation-delay:1.1s]" />
           <motion.img
-            src={memory4}
-            alt="Jaira and Marvin under glowing lanterns"
+            src={marv}
+            alt="Marvin giving a thumbs-up"
             loading="lazy"
-            width={768}
-            height={1024}
-            className="w-32 h-32 rounded-full object-cover relative z-10 border border-rose-soft/30"
+            width={512}
+            height={512}
+            className="w-32 h-32 object-contain relative z-10"
             animate={{ y: [0, -6, 0] }}
             transition={{ duration: 2.3, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -89,8 +89,7 @@ export function AnniversaryStage({ onNext }: AnniversaryStageProps) {
         transition={{ delay: 0.25, duration: 0.8 }}
         className="crimson-title-gradient font-display text-[clamp(1.75rem,5.5vw,3.1rem)] font-semibold tracking-[0.07em] leading-tight mb-6"
       >
-        Happy Anniversary{" "}
-        <span className="block sm:inline">Jaira &amp; Marvin 𐙚</span>
+        Happy Anniversary <span className="block sm:inline">Jaira &amp; Marvin 𐙚</span>
       </motion.h1>
 
       <motion.div

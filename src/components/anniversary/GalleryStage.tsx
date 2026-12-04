@@ -50,13 +50,17 @@ export function GalleryStage({ onNext }: GalleryStageProps) {
           return (
             <motion.div
               key={item.caption}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
+              drag={isCurrent ? "x" : false}
+              dragConstraints={{ left: -140, right: 140 }}
+              dragElastic={0.15}
+              dragMomentum={false}
               onDragEnd={(_, info) => {
-                if (info.offset.x < -50) next();
-                if (info.offset.x > 50) prev();
+                if (info.offset.x < -50 || info.velocity.x < -500) next();
+                if (info.offset.x > 50 || info.velocity.x > 500) prev();
               }}
-              onClick={() => setActive(idx)}
+              onClick={() => {
+                if (!isCurrent) setActive(idx);
+              }}
               animate={{
                 x: offset * 68,
                 scale: isCurrent ? 1 : 0.84,
