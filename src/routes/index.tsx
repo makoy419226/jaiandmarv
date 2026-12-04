@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { SealedStage } from "@/components/anniversary/SealedStage";
 import { LoaderStage } from "@/components/anniversary/LoaderStage";
 import { IntroStage } from "@/components/anniversary/IntroStage";
 import { AnniversaryStage } from "@/components/anniversary/AnniversaryStage";
@@ -50,7 +49,7 @@ const FIREFLIES = Array.from({ length: 24 }, (_, idx) => ({
 const SYMBOLS = ["✨", "❤️", "🌹", "✦"];
 
 function Index() {
-  const [stage, setStage] = useState(0);
+  const [stage, setStage] = useState(1);
   const [bursts, setBursts] = useState<BurstParticle[]>([]);
 
   const handleCanvasClick = (e: React.MouseEvent<HTMLElement>) => {
@@ -130,12 +129,11 @@ function Index() {
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="w-full flex justify-center items-center"
           >
-            {stage === 0 && <SealedStage onUnlock={() => setStage(1)} />}
             {stage === 1 && <LoaderStage onComplete={handleLoaderComplete} />}
             {stage === 2 && <IntroStage onNext={() => setStage(3)} />}
             {stage === 3 && <AnniversaryStage onNext={() => setStage(4)} />}
             {stage === 4 && <GalleryStage onNext={() => setStage(5)} />}
-            {stage === 5 && <MessageStage onRestart={() => setStage(0)} />}
+            {stage === 5 && <MessageStage onRestart={() => setStage(1)} />}
           </motion.div>
         </AnimatePresence>
       </div>
