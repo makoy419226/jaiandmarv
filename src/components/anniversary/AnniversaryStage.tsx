@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import marv from "@/assets/marv.webp";
+import memoryThirteen from "@/assets/memory-17.jpeg";
 
 interface AnniversaryStageProps {
   onNext: () => void;
 }
 
-const ANNIVERSARY_START = new Date("2024-12-25T00:00:00");
+const ANNIVERSARY_START = new Date("2019-12-25T00:00:00");
 
 function computeElapsed(from: Date, now: Date) {
   let years = now.getFullYear() - from.getFullYear();
@@ -67,16 +67,16 @@ export function AnniversaryStage({ onNext }: AnniversaryStageProps) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="relative w-36 h-36 mx-auto rounded-full flex items-center justify-center border border-primary/40 bg-primary/15 backdrop-blur-md">
+        <div className="relative w-36 h-36 mx-auto rounded-full flex items-center justify-center border border-primary/40 bg-primary/15 backdrop-blur-md overflow-hidden">
           <div className="orb-ring -inset-1.5" />
           <div className="orb-ring -inset-3.5 [animation-delay:1.1s]" />
           <motion.img
-            src={marv}
-            alt="Marvin giving a thumbs-up"
+            src={memoryThirteen}
+            alt="Jaira and Marvin with their cats"
             loading="lazy"
-            width={512}
-            height={512}
-            className="w-32 h-32 object-contain relative z-10"
+            width={960}
+            height={1280}
+            className="w-full h-full rounded-full object-cover relative z-10"
             animate={{ y: [0, -6, 0] }}
             transition={{ duration: 2.3, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -99,7 +99,7 @@ export function AnniversaryStage({ onNext }: AnniversaryStageProps) {
         transition={{ delay: 0.55, duration: 0.8 }}
       >
         <p className="font-serif italic text-lg sm:text-xl font-light text-rose-soft/80 mb-6 tracking-wide">
-          Loving each other since December 25
+          Loving each other since December 25, 2019
         </p>
 
         <div className="flex gap-6 sm:gap-10 justify-center flex-wrap">

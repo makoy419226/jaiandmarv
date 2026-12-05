@@ -13,12 +13,14 @@ export const Route = createFileRoute("/")({
       { title: "Jaira & Marvin — Happy Anniversary" },
       {
         name: "description",
-        content: "An animated love anniversary surprise for Jaira and Marvin, celebrating December 25.",
+        content:
+          "An animated love anniversary surprise for Jaira and Marvin, celebrating December 25.",
       },
       { property: "og:title", content: "Jaira & Marvin — Happy Anniversary" },
       {
         property: "og:description",
-        content: "An animated love anniversary surprise for Jaira and Marvin, celebrating December 25.",
+        content:
+          "An animated love anniversary surprise for Jaira and Marvin, celebrating December 25.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -46,7 +48,7 @@ const FIREFLIES = Array.from({ length: 24 }, (_, idx) => ({
   opacity: 0.2 + (idx % 4) * 0.08,
 }));
 
-const SYMBOLS = ["✨", "❤️", "🌹", "✦"];
+const SYMBOLS = ["✦", "•", "✧", "·"];
 
 function Index() {
   const [stage, setStage] = useState(1);
@@ -58,7 +60,7 @@ function Index() {
       id: now + i,
       x: e.clientX,
       y: e.clientY,
-      symbol: SYMBOLS[i % SYMBOLS.length] ?? "❤️",
+      symbol: SYMBOLS[i % SYMBOLS.length] ?? "✦",
       offsetX: (Math.random() - 0.5) * 130,
       offsetY: -(Math.random() * 110) - 30,
       rotate: Math.random() * 360,

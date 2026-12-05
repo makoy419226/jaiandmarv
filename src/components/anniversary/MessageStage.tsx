@@ -7,13 +7,13 @@ interface MessageStageProps {
   onRestart: () => void;
 }
 
-const LOVE_LETTER = `Happy Anniversary, Jaira & Marvin ❤️
+const LOVE_LETTER = `Happy Anniversary, Jaira & Marvin ♡
 
-Since December 25, every day with you has been the warmest chapter of my life. Your laughter turns ordinary moments into my favorite memories, and your love makes everything feel like home.
+Since December 25, 2019, every day with you has been the warmest chapter of my life. Your laughter turns ordinary moments into my favorite memories, and your love makes everything feel like home.
 
 Thank you for choosing me, holding my hand through every season, and filling our story with so much grace and joy.
 
-Here's to forever — Happy December 25, my love. ❤️`;
+Here's to forever — Happy December 25, my love. ♡`;
 
 export function MessageStage({ onRestart }: MessageStageProps) {
   const [unsealing, setUnsealing] = useState(false);
@@ -24,12 +24,28 @@ export function MessageStage({ onRestart }: MessageStageProps) {
     if (!opened) return;
     setTyped("");
     let index = 0;
-    const interval = setInterval(() => {
+    let timeout: ReturnType<typeof setTimeout>;
+
+    const typeNextCharacter = () => {
       index += 1;
       setTyped(LOVE_LETTER.slice(0, index));
-      if (index >= LOVE_LETTER.length) clearInterval(interval);
-    }, 24);
-    return () => clearInterval(interval);
+      if (index >= LOVE_LETTER.length) return;
+
+      const lastCharacter = LOVE_LETTER[index - 1];
+      const delay =
+        lastCharacter === "\n"
+          ? 420
+          : /[.!?]/.test(lastCharacter ?? "")
+            ? 360
+            : /[,;:—]/.test(lastCharacter ?? "")
+              ? 180
+              : 70;
+
+      timeout = setTimeout(typeNextCharacter, delay);
+    };
+
+    timeout = setTimeout(typeNextCharacter, 70);
+    return () => clearTimeout(timeout);
   }, [opened]);
 
   const triggerCelebrate = (e: React.MouseEvent) => {
@@ -38,7 +54,7 @@ export function MessageStage({ onRestart }: MessageStageProps) {
       particleCount: 85,
       spread: 75,
       origin: { y: 0.65 },
-      colors: ["#ff1e3d", "#ff9999", "#ffe0e0", "#ffd166"],
+      colors: ["#ffffff", "#d4d4d4", "#8a8a8a", "#404040"],
     });
   };
 
@@ -79,7 +95,9 @@ export function MessageStage({ onRestart }: MessageStageProps) {
             <Mail className="absolute w-36 h-36 text-primary/10 -rotate-12 pointer-events-none" />
             <div className="z-10 flex flex-col items-center gap-4">
               <motion.div
-                animate={unsealing ? { scale: [1, 1.3, 0], rotate: [0, 15, -15] } : { scale: [1, 1.07, 1] }}
+                animate={
+                  unsealing ? { scale: [1, 1.3, 0], rotate: [0, 15, -15] } : { scale: [1, 1.07, 1] }
+                }
                 transition={{ duration: unsealing ? 0.7 : 2, repeat: unsealing ? 0 : Infinity }}
                 className="w-16 h-16 rounded-full border border-primary bg-gradient-to-br from-primary/60 to-crimson-deep flex items-center justify-center shadow-lg"
               >

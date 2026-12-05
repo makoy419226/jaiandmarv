@@ -1,27 +1,105 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import memory1 from "@/assets/memory-1.jpg";
-import memory2 from "@/assets/memory-2.jpg";
-import memory3 from "@/assets/memory-3.jpg";
-import memory4 from "@/assets/memory-4.jpg";
+import memory5 from "@/assets/memory-5.jpeg";
+import memory6 from "@/assets/memory-6.jpeg";
+import memory7 from "@/assets/memory-7.jpeg";
+import memory8 from "@/assets/memory-8.jpeg";
+import memory9 from "@/assets/memory-9.jpeg";
+import memory10 from "@/assets/memory-10.jpeg";
+import memory11 from "@/assets/memory-11.jpeg";
+import memory12 from "@/assets/memory-12.jpeg";
+import memory13 from "@/assets/memory-13.jpeg";
+import memory14 from "@/assets/memory-14.jpeg";
+import memory15 from "@/assets/memory-15.jpeg";
+import memory16 from "@/assets/memory-16.jpeg";
+import memory17 from "@/assets/memory-17.jpeg";
+import memory18 from "@/assets/memory-18.jpeg";
+import memory19 from "@/assets/memory-19.jpeg";
+import memory20 from "@/assets/memory-20.jpeg";
+import memory21 from "@/assets/memory-21.jpeg";
+import memory22 from "@/assets/memory-22.jpeg";
+import memory23 from "@/assets/memory-23.jpeg";
 
 interface GalleryStageProps {
   onNext: () => void;
 }
 
 const MEMORIES = [
-  { src: memory1, caption: "Under warm lights, always you", width: 1024, height: 1024 },
-  { src: memory2, caption: "Hand in hand at every sunset", width: 768, height: 1024 },
-  { src: memory3, caption: "Every December 25 feels brand new", width: 768, height: 1024 },
-  { src: memory4, caption: "Wishing on lanterns together", width: 768, height: 1024 },
+  { src: memory5, caption: "Memory 1", width: 1280, height: 1280 },
+  { src: memory6, caption: "Memory 2", width: 853, height: 1280 },
+  { src: memory7, caption: "Memory 3", width: 853, height: 1280 },
+  { src: memory8, caption: "Memory 4", width: 960, height: 1280 },
+  { src: memory9, caption: "Memory 5", width: 960, height: 1280 },
+  { src: memory10, caption: "Memory 6", width: 1280, height: 960 },
+  { src: memory11, caption: "Memory 7", width: 1280, height: 960 },
+  { src: memory12, caption: "Memory 8", width: 960, height: 1280 },
+  { src: memory13, caption: "Memory 9", width: 1280, height: 960 },
+  { src: memory14, caption: "Memory 10", width: 1280, height: 960 },
+  { src: memory15, caption: "Memory 11", width: 960, height: 1280 },
+  { src: memory16, caption: "Memory 12", width: 828, height: 552 },
+  { src: memory17, caption: "Memory 13", width: 1280, height: 864 },
+  { src: memory18, caption: "Memory 14", width: 1280, height: 1280 },
+  { src: memory19, caption: "Memory 15", width: 853, height: 1280 },
+  { src: memory20, caption: "Memory 16", width: 960, height: 1280 },
+  { src: memory21, caption: "Memory 17", width: 960, height: 1280 },
+  { src: memory22, caption: "Memory 18", width: 960, height: 1280 },
+  { src: memory23, caption: "Memory 19", width: 1280, height: 960 },
 ];
 
 export function GalleryStage({ onNext }: GalleryStageProps) {
-  const [active, setActive] = useState(0);
+  const [interactionPaused, setInteractionPaused] = useState(false);
+  const [mouseDragging, setMouseDragging] = useState(false);
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dragStartRef = useRef<{ pointerId: number; x: number; scrollLeft: number } | null>(null);
 
-  const prev = () => setActive((i) => (i > 0 ? i - 1 : MEMORIES.length - 1));
-  const next = () => setActive((i) => (i < MEMORIES.length - 1 ? i + 1 : 0));
+  useEffect(
+    () => () => {
+      if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
+    },
+    [],
+  );
+
+  const pauseForInteraction = () => {
+    if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
+    setInteractionPaused(true);
+  };
+
+  const resumeAfterIdle = () => {
+    if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
+    resumeTimeoutRef.current = setTimeout(() => {
+      if (marqueeRef.current) marqueeRef.current.scrollLeft = 0;
+      setInteractionPaused(false);
+      resumeTimeoutRef.current = null;
+    }, 3000);
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0 || !marqueeRef.current) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragStartRef.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      scrollLeft: marqueeRef.current.scrollLeft,
+    };
+    setMouseDragging(true);
+    pauseForInteraction();
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const dragStart = dragStartRef.current;
+    if (!dragStart || dragStart.pointerId !== event.pointerId || !marqueeRef.current) return;
+
+    marqueeRef.current.scrollLeft = dragStart.scrollLeft - (event.clientX - dragStart.x);
+  };
+
+  const handlePointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartRef.current?.pointerId !== event.pointerId) return;
+    dragStartRef.current = null;
+    setMouseDragging(false);
+    resumeAfterIdle();
+  };
 
   return (
     <motion.section
@@ -40,90 +118,56 @@ export function GalleryStage({ onNext }: GalleryStageProps) {
       </motion.h1>
       <div className="crimson-divider w-36 my-3" />
       <p className="font-serif italic text-sm sm:text-base text-rose-soft/70 tracking-wider mb-5">
-        Swipe or tap arrows for more ✦
+        Our memories, on repeat ✦
       </p>
 
-      <div className="relative w-full max-w-[360px] h-[360px] sm:h-[390px] flex items-center justify-center">
-        {MEMORIES.map((item, idx) => {
-          const offset = idx - active;
-          const isCurrent = offset === 0;
-          return (
-            <motion.div
-              key={item.caption}
-              drag={isCurrent ? "x" : false}
-              dragConstraints={{ left: -140, right: 140 }}
-              dragElastic={0.15}
-              dragMomentum={false}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -50 || info.velocity.x < -500) next();
-                if (info.offset.x > 50 || info.velocity.x > 500) prev();
-              }}
-              onClick={() => {
-                if (!isCurrent) setActive(idx);
-              }}
-              animate={{
-                x: offset * 68,
-                scale: isCurrent ? 1 : 0.84,
-                rotate: offset * 6,
-                opacity: Math.abs(offset) > 1 ? 0 : isCurrent ? 1 : 0.45,
-                zIndex: MEMORIES.length - Math.abs(offset),
-              }}
-              transition={{ type: "spring", stiffness: 220, damping: 24 }}
-              className="absolute w-[250px] sm:w-[275px] h-[335px] sm:h-[360px] rounded-2xl overflow-hidden border border-primary/40 bg-card shadow-2xl cursor-grab active:cursor-grabbing"
+      <div
+        ref={marqueeRef}
+        role="region"
+        aria-label="Special memories photo marquee"
+        tabIndex={0}
+        onTouchStart={pauseForInteraction}
+        onTouchEnd={resumeAfterIdle}
+        onTouchCancel={resumeAfterIdle}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        className={`memories-marquee mb-8 w-full${interactionPaused ? " is-interaction-paused" : ""}${mouseDragging ? " is-mouse-dragging" : ""}`}
+      >
+        <div
+          className="memories-marquee-track"
+          style={{ animationDuration: `${Math.max(36, MEMORIES.length * 4)}s` }}
+        >
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              aria-hidden={copy === 1}
+              className={`memories-marquee-group${copy === 1 ? " memories-marquee-duplicate" : ""}`}
             >
-              <img
-                src={item.src}
-                alt={item.caption}
-                loading="lazy"
-                width={item.width}
-                height={item.height}
-                className="w-full h-full object-cover pointer-events-none"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent p-4">
-                <p className="font-serif italic text-sm text-foreground/95 text-center">
-                  {item.caption}
-                </p>
-              </div>
-            </motion.div>
-          );
-        })}
-
-        <button
-          type="button"
-          aria-label="Previous memory"
-          onClick={(e) => {
-            e.stopPropagation();
-            prev();
-          }}
-          className="absolute left-0 sm:-left-6 z-20 w-9 h-9 rounded-full border border-primary/40 bg-background/70 backdrop-blur-md flex items-center justify-center text-foreground hover:bg-primary transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          aria-label="Next memory"
-          onClick={(e) => {
-            e.stopPropagation();
-            next();
-          }}
-          className="absolute right-0 sm:-right-6 z-20 w-9 h-9 rounded-full border border-primary/40 bg-background/70 backdrop-blur-md flex items-center justify-center text-foreground hover:bg-primary transition-colors cursor-pointer"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      </div>
-
-      <div className="flex gap-2 mt-4 mb-6">
-        {MEMORIES.map((item, idx) => (
-          <button
-            key={item.caption}
-            type="button"
-            aria-label={`View memory ${idx + 1}`}
-            onClick={() => setActive(idx)}
-            className={`h-1.5 rounded-full transition-all cursor-pointer ${
-              idx === active ? "w-6 bg-primary" : "w-1.5 bg-foreground/25"
-            }`}
-          />
-        ))}
+              {MEMORIES.map((item) => (
+                <article
+                  key={`${copy}-${item.caption}`}
+                  className="relative h-[300px] w-[220px] shrink-0 overflow-hidden rounded-2xl border border-primary/40 bg-card shadow-2xl sm:h-[335px] sm:w-[250px]"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.caption}
+                    loading="lazy"
+                    width={item.width}
+                    height={item.height}
+                    className="pointer-events-none h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent p-4">
+                    <p className="font-serif italic text-sm text-foreground/95 text-center">
+                      {item.caption}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
 
       <motion.button
