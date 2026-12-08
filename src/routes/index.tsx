@@ -73,11 +73,20 @@ function Index() {
     }
   };
 
+  const startMusicOnInteraction = (event: React.MouseEvent<HTMLElement>) => {
+    if (event.target instanceof Element && event.target.closest(".heritage-audio")) return;
+    if (audioRef.current?.paused) attemptMusicPlayback();
+  };
+
   return (
-    <main className="heritage-shell w-screen h-screen overflow-hidden relative select-none">
+    <main
+      className="heritage-shell w-screen h-screen overflow-hidden relative select-none"
+      onClickCapture={startMusicOnInteraction}
+    >
       <audio
         ref={audioRef}
         src={`${import.meta.env.BASE_URL}with-a-smile.mp3`}
+        autoPlay
         loop
         preload="auto"
         onError={() => console.error("Could not load the background music.")}
