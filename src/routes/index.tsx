@@ -40,22 +40,6 @@ interface BurstParticle {
   rotate: number;
 }
 
-const ROSE_PETALS = Array.from({ length: 36 }, (_, idx) => {
-  const left = (idx * 37 + 7) % 100;
-  const top = Math.min(88, Math.max(12, 82 - left * 0.52 + ((idx % 5) - 2) * 5));
-
-  return {
-    left: `${left}%`,
-    top: `${top}%`,
-    width: `${9 + (idx % 4) * 3}px`,
-    height: `${5 + (idx % 3) * 2}px`,
-    rotate: `${(idx * 53) % 180}deg`,
-    opacity: 0.34 + (idx % 4) * 0.1,
-    isAccent: idx % 5 === 0,
-    animationDelay: `${(idx % 7) * -0.8}s`,
-  };
-});
-
 const SYMBOLS = ["✦", "•", "✧", "·"];
 
 function Index() {
@@ -133,28 +117,6 @@ function Index() {
         onError={() => console.error("Could not load the background music.")}
       />
       <div className="cosmic-bg absolute inset-0 z-0" />
-      <div className="rose-garden absolute inset-0 z-[1] pointer-events-none" aria-hidden="true">
-        <span className="rose-bloom rose-bloom-large" />
-        <span className="rose-bloom rose-bloom-medium" />
-        <span className="rose-bloom rose-bloom-small" />
-        <span className="rose-bloom rose-bloom-edge" />
-        {ROSE_PETALS.map((petal, idx) => (
-          <span
-            key={idx}
-            className={`rose-petal${petal.isAccent ? " rose-petal-accent" : ""}`}
-            style={{
-              left: petal.left,
-              top: petal.top,
-              width: petal.width,
-              height: petal.height,
-              opacity: petal.opacity,
-              transform: `rotate(${petal.rotate})`,
-              animationDelay: petal.animationDelay,
-            }}
-          />
-        ))}
-      </div>
-
       <div className="fixed inset-0 pointer-events-none z-40 overflow-hidden">
         {bursts.map((p) => (
           <motion.span
