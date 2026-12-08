@@ -129,7 +129,7 @@ function Index() {
     >
       <audio
         ref={audioRef}
-        src="/with-a-smile.mp3"
+        src={`${import.meta.env.BASE_URL}with-a-smile.mp3`}
         loop
         preload="auto"
         onError={() => console.error("Could not load the background music.")}
