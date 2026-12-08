@@ -81,16 +81,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jaira & Marvin — Love Anniversary" },
+      { title: "Marvin & Jaira — Love Anniversary" },
       {
         name: "description",
-        content: "An animated love anniversary surprise for Jaira and Marvin.",
+        content: "An animated love anniversary surprise for Marvin and Jaira.",
       },
-      { name: "author", content: "Jaira & Marvin" },
-      { property: "og:title", content: "Jaira & Marvin — Love Anniversary" },
+      { name: "author", content: "Marvin & Jaira" },
+      { property: "og:title", content: "Marvin & Jaira — Love Anniversary" },
       {
         property: "og:description",
-        content: "An animated love anniversary surprise for Jaira and Marvin.",
+        content: "An animated love anniversary surprise for Marvin and Jaira.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -233,7 +233,7 @@ export function GalleryStage({ onNext }: GalleryStageProps) {
                     className="pointer-events-none h-full w-full object-cover"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent p-4">
-                    <p className="font-serif italic text-sm text-foreground/95 text-center">
+                    <p className="memory-caption font-serif italic text-sm font-semibold leading-snug text-center">
                       {item.caption}
                     </p>
                   </div>

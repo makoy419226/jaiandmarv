@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
-import { LoaderStage } from "@/components/anniversary/LoaderStage";
+import { OpeningStage } from "@/components/anniversary/OpeningStage";
 import { IntroStage } from "@/components/anniversary/IntroStage";
 import { AnniversaryStage } from "@/components/anniversary/AnniversaryStage";
 import { GalleryStage } from "@/components/anniversary/GalleryStage";
@@ -11,17 +11,17 @@ import { MessageStage } from "@/components/anniversary/MessageStage";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Jaira & Marvin — Happy Anniversary" },
+      { title: "Marvin & Jaira - Happy Anniversary" },
       {
         name: "description",
         content:
-          "An animated love anniversary surprise for Jaira and Marvin, celebrating December 25.",
+          "An animated love anniversary surprise for Marvin and Jaira, celebrating December 25.",
       },
-      { property: "og:title", content: "Jaira & Marvin — Happy Anniversary" },
+      { property: "og:title", content: "Marvin & Jaira - Happy Anniversary" },
       {
         property: "og:description",
         content:
-          "An animated love anniversary surprise for Jaira and Marvin, celebrating December 25.",
+          "An animated love anniversary surprise for Marvin and Jaira, celebrating December 25.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,23 +30,11 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-interface BurstParticle {
-  id: number;
-  x: number;
-  y: number;
-  symbol: string;
-  offsetX: number;
-  offsetY: number;
-  rotate: number;
-}
-
-const SYMBOLS = ["✦", "•", "✧", "·"];
-
 function Index() {
   const [stage, setStage] = useState(1);
-  const [bursts, setBursts] = useState<BurstParticle[]>([]);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const attemptMusicPlayback = useCallback(() => {
     const audio = audioRef.current;
@@ -85,30 +73,8 @@ function Index() {
     }
   };
 
-  const handleCanvasClick = (e: React.MouseEvent<HTMLElement>) => {
-    const now = Date.now();
-    const created: BurstParticle[] = Array.from({ length: 6 }, (_, i) => ({
-      id: now + i,
-      x: e.clientX,
-      y: e.clientY,
-      symbol: SYMBOLS[i % SYMBOLS.length] ?? "✦",
-      offsetX: (Math.random() - 0.5) * 130,
-      offsetY: -(Math.random() * 110) - 30,
-      rotate: Math.random() * 360,
-    }));
-    setBursts((prev) => [...prev, ...created]);
-    setTimeout(() => {
-      setBursts((prev) => prev.filter((p) => !created.some((c) => c.id === p.id)));
-    }, 950);
-  };
-
-  const handleLoaderComplete = useCallback(() => setStage(2), []);
-
   return (
-    <main
-      onClick={handleCanvasClick}
-      className="w-screen h-screen overflow-hidden relative select-none"
-    >
+    <main className="heritage-shell w-screen h-screen overflow-hidden relative select-none">
       <audio
         ref={audioRef}
         src={`${import.meta.env.BASE_URL}with-a-smile.mp3`}
@@ -116,62 +82,77 @@ function Index() {
         preload="auto"
         onError={() => console.error("Could not load the background music.")}
       />
-      <div className="cosmic-bg absolute inset-0 z-0" />
-      <div className="fixed inset-0 pointer-events-none z-40 overflow-hidden">
-        {bursts.map((p) => (
-          <motion.span
-            key={p.id}
-            initial={{ x: p.x, y: p.y, opacity: 1, scale: 0.7, rotate: 0 }}
-            animate={{
-              x: p.x + p.offsetX,
-              y: p.y + p.offsetY,
-              opacity: 0,
-              scale: 1.25,
-              rotate: p.rotate,
-            }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-            className="absolute text-sm"
-          >
-            {p.symbol}
-          </motion.span>
-        ))}
-      </div>
+      <AnimatePresence mode="wait">
+        <motion.section
+          key={stage}
+          className={`scene-page scene-page-${stage}`}
+          initial={prefersReducedMotion ? { opacity: 0 } : { clipPath: "inset(0 100% 0 0)" }}
+          animate={prefersReducedMotion ? { opacity: 1 } : { clipPath: "inset(0)" }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { clipPath: "inset(0 0 0 100%)" }}
+          transition={{
+            duration: prefersReducedMotion ? 0.18 : 1.25,
+            ease: [0.76, 0, 0.24, 1],
+          }}
+        >
+          <div className="cosmic-bg absolute inset-0 z-0"></div>
+          <header className="heritage-masthead">
+            <a href="#story" className="heritage-wordmark" aria-label="Marvin and Jaira, home">
+              <span>
+                Marvin <i>&amp;</i> Jaira
+              </span>
+              <small>Our love story / Since 2019</small>
+            </a>
+            <nav className="heritage-navigation" aria-label="Story sections">
+              {[
+                { label: "Opening", target: 1 },
+                { label: "Intro", target: 2 },
+                { label: "Letter", target: 5 },
+              ].map(({ label, target }) => {
+                const activeTarget = stage === 1 ? 1 : stage === 5 ? 5 : 2;
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setStage(target)}
+                    aria-current={activeTarget === target ? "page" : undefined}
+                    className="heritage-nav-link"
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </nav>
+          </header>
 
-      <div className="relative z-10 flex w-full h-full items-center justify-center">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={stage}
-            initial={{ opacity: 0, y: 15, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full flex justify-center items-center"
+          <div
+            id="story"
+            className="heritage-stage absolute inset-0 z-10 flex w-full items-center justify-center"
           >
-            {stage === 1 && <LoaderStage onComplete={handleLoaderComplete} />}
+            {stage === 1 && <OpeningStage onNext={() => setStage(2)} />}
             {stage === 2 && <IntroStage onNext={() => setStage(3)} />}
             {stage === 3 && <AnniversaryStage onNext={() => setStage(4)} />}
             {stage === 4 && <GalleryStage onNext={() => setStage(5)} />}
             {stage === 5 && <MessageStage onRestart={() => setStage(1)} />}
-          </motion.div>
-        </AnimatePresence>
-      </div>
+          </div>
 
-      <div className="fixed bottom-3 right-4 text-[10px] uppercase tracking-[3px] text-primary/30 z-30 pointer-events-none">
-        Jaira &amp; Marvin • Dec 25
-      </div>
-      <button
-        type="button"
-        onClick={(event) => {
-          event.stopPropagation();
-          toggleMusic();
-        }}
-        aria-label={isMusicPlaying ? "Pause background music" : "Play background music"}
-        aria-pressed={isMusicPlaying}
-        className="fixed bottom-4 left-4 z-50 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card/80 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-      >
-        {isMusicPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
-        {isMusicPlaying ? "Music on" : "Play music"}
-      </button>
+          <div className="heritage-footer absolute bottom-3 right-4 z-30 pointer-events-none">
+            Together since 25 · XII · 2019
+          </div>
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              toggleMusic();
+            }}
+            aria-label={isMusicPlaying ? "Pause background music" : "Play background music"}
+            aria-pressed={isMusicPlaying}
+            className="heritage-audio absolute bottom-4 left-4 z-50 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card/80 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {isMusicPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
+            {isMusicPlaying ? "Music on" : "Play music"}
+          </button>
+        </motion.section>
+      </AnimatePresence>
     </main>
   );
 }

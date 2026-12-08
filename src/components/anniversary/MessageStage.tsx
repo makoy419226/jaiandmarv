@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, Mail } from "lucide-react";
 import confetti from "canvas-confetti";
+import { EnvelopeArt } from "@/components/anniversary/EnvelopeArt";
 
 interface MessageStageProps {
   onRestart: () => void;
 }
 
-const LOVE_LETTER = `Happy Anniversary, Jaira & Marvin ♡
+const LOVE_LETTER = `Happy Anniversary, Marvin & Jaira ♡
 
 Since December 25, 2019, every day with you has been the warmest chapter of my life. Your laughter turns ordinary moments into my favorite memories, and your love makes everything feel like home.
 
@@ -54,7 +54,7 @@ export function MessageStage({ onRestart }: MessageStageProps) {
       particleCount: 85,
       spread: 75,
       origin: { y: 0.65 },
-      colors: ["#ffffff", "#d4d4d4", "#8a8a8a", "#404040"],
+      colors: ["#fff4e8", "#e7b77a", "#df7d8f", "#7d1435"],
     });
   };
 
@@ -62,7 +62,7 @@ export function MessageStage({ onRestart }: MessageStageProps) {
     e.stopPropagation();
     if (unsealing) return;
     setUnsealing(true);
-    setTimeout(() => setOpened(true), 850);
+    setTimeout(() => setOpened(true), 1150);
   };
 
   return (
@@ -76,45 +76,35 @@ export function MessageStage({ onRestart }: MessageStageProps) {
           A Letter, Just For You
         </h1>
         <p className="font-serif italic text-sm sm:text-base text-rose-soft/80 tracking-widest animate-pulse">
-          {opened ? "December 25 • Forever Yours" : "Tap the heart to unseal your message..."}
+          {opened ? "December 25 • Forever Yours" : "Tap the seal to open your letter..."}
         </p>
       </motion.div>
 
       <AnimatePresence mode="wait">
         {!opened ? (
-          <motion.div
+          <motion.button
             key="envelope"
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9, y: -15 }}
-            whileHover={{ scale: 1.03, y: -3 }}
+            type="button"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            whileHover={{ y: -3 }}
             whileTap={{ scale: 0.98 }}
             onClick={handleUnseal}
-            className="w-80 h-52 rounded-[32px] border border-primary/40 bg-gradient-to-br from-card to-background shadow-2xl flex flex-col items-center justify-center relative cursor-pointer overflow-hidden"
+            disabled={unsealing}
+            aria-label="Open your anniversary letter"
+            className="letter-open-button"
           >
-            <Mail className="absolute w-36 h-36 text-primary/10 -rotate-12 pointer-events-none" />
-            <div className="z-10 flex flex-col items-center gap-4">
-              <motion.div
-                animate={
-                  unsealing ? { scale: [1, 1.3, 0], rotate: [0, 15, -15] } : { scale: [1, 1.07, 1] }
-                }
-                transition={{ duration: unsealing ? 0.7 : 2, repeat: unsealing ? 0 : Infinity }}
-                className="w-16 h-16 rounded-full border border-primary bg-gradient-to-br from-primary/60 to-crimson-deep flex items-center justify-center shadow-lg"
-              >
-                <Heart className="w-7 h-7 text-foreground fill-foreground" />
-              </motion.div>
-              <span className="font-display text-xs tracking-[0.25em] uppercase text-rose-soft/85">
-                {unsealing ? "Unsealing..." : "Tap to Open"}
-              </span>
-            </div>
-          </motion.div>
+            <EnvelopeArt isOpen={unsealing} />
+            <span className="letter-open-label">{unsealing ? "Opening..." : "Tap to open"}</span>
+          </motion.button>
         ) : (
           <motion.div
             key="letter-card"
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full rounded-[28px] border border-primary/35 bg-card/85 backdrop-blur-xl p-6 shadow-2xl"
+            className="heritage-letter w-full rounded-[28px] border border-primary/35 bg-card/85 backdrop-blur-xl p-6 shadow-2xl"
           >
             <div className="custom-scrollbar max-h-64 overflow-y-auto pr-2 font-serif text-base sm:text-lg leading-relaxed text-foreground/90 whitespace-pre-line">
               {typed}

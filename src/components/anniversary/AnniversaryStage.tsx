@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import memoryThirteen from "@/assets/memory-17.jpeg";
+import confetti from "canvas-confetti";
 
 interface AnniversaryStageProps {
   onNext: () => void;
@@ -30,6 +30,21 @@ function computeElapsed(from: Date, now: Date) {
 
 export function AnniversaryStage({ onNext }: AnniversaryStageProps) {
   const [counts, setCounts] = useState({ years: 0, months: 0, days: 0 });
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      confetti({
+        particleCount: 90,
+        spread: 85,
+        startVelocity: 32,
+        origin: { y: 0.62 },
+        colors: ["#fff4e8", "#e7b77a", "#df7d8f", "#7d1435"],
+        disableForReducedMotion: true,
+      });
+    }, 850);
+
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   useEffect(() => {
     const target = computeElapsed(ANNIVERSARY_START, new Date());
@@ -67,16 +82,13 @@ export function AnniversaryStage({ onNext }: AnniversaryStageProps) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="relative w-36 h-36 mx-auto rounded-full flex items-center justify-center border border-primary/40 bg-primary/15 backdrop-blur-md overflow-hidden">
-          <div className="orb-ring -inset-1.5" />
-          <div className="orb-ring -inset-3.5 [animation-delay:1.1s]" />
+        <div className="story-portrait-frame story-anniversary-gif-frame relative mx-auto overflow-hidden">
           <motion.img
-            src={memoryThirteen}
-            alt="Jaira and Marvin with their cats"
-            loading="lazy"
-            width={960}
-            height={1280}
-            className="w-full h-full rounded-full object-cover relative z-10"
+            src={`${import.meta.env.BASE_URL}anniversary.gif`}
+            alt="Marvin and Jaira sharing a moment"
+            width={400}
+            height={225}
+            className="story-portrait story-anniversary-gif relative z-10"
             initial={{ opacity: 0, scale: 0.72, rotate: -12 }}
             animate={{ opacity: 1, scale: 1, rotate: 0, y: [0, -6, 0] }}
             transition={{
@@ -95,7 +107,7 @@ export function AnniversaryStage({ onNext }: AnniversaryStageProps) {
         transition={{ delay: 0.25, duration: 0.8 }}
         className="crimson-title-gradient font-display text-[clamp(1.75rem,5.5vw,3.1rem)] font-semibold tracking-[0.07em] leading-tight mb-6"
       >
-        Happy Anniversary <span className="block sm:inline">Jaira &amp; Marvin 𐙚</span>
+        Happy Anniversary <span className="block sm:inline">Marvin &amp; Jaira 𐙚</span>
       </motion.h1>
 
       <motion.div
