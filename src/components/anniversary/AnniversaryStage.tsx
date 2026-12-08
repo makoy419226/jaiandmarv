@@ -77,8 +77,14 @@ export function AnniversaryStage({ onNext }: AnniversaryStageProps) {
             width={960}
             height={1280}
             className="w-full h-full rounded-full object-cover relative z-10"
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 2.3, repeat: Infinity, ease: "easeInOut" }}
+            initial={{ opacity: 0, scale: 0.72, rotate: -12 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0, y: [0, -6, 0] }}
+            transition={{
+              opacity: { duration: 0.55 },
+              scale: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+              rotate: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+              y: { duration: 2.3, repeat: Infinity, ease: "easeInOut", delay: 0.7 },
+            }}
           />
         </div>
       </motion.div>
