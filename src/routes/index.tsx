@@ -40,23 +40,21 @@ interface BurstParticle {
   rotate: number;
 }
 
-const FIREFLIES = Array.from({ length: 24 }, (_, idx) => ({
-  left: `${(idx * 37 + 7) % 100}%`,
-  bottom: `-${12 + (idx % 5) * 4}px`,
-  size: `${1.6 + (idx % 4) * 0.55}px`,
-  duration: `${11 + (idx % 7) * 1.4}s`,
-  delay: `${(idx % 6) * 0.85}s`,
-  opacity: 0.2 + (idx % 4) * 0.08,
-}));
+const ROSE_PETALS = Array.from({ length: 36 }, (_, idx) => {
+  const left = (idx * 37 + 7) % 100;
+  const top = Math.min(88, Math.max(12, 82 - left * 0.52 + ((idx % 5) - 2) * 5));
 
-const NIGHT_STARS = Array.from({ length: 90 }, (_, idx) => ({
-  left: `${(idx * 47 + 11) % 100}%`,
-  top: `${(idx * 29 + (idx % 7) * 5) % 94}%`,
-  size: `${idx % 11 === 0 ? 2.2 : idx % 5 === 0 ? 1.5 : 0.8 + (idx % 3) * 0.18}px`,
-  opacity: 0.35 + (idx % 6) * 0.1,
-  duration: `${3.2 + (idx % 8) * 0.65}s`,
-  delay: `${(idx % 10) * -0.6}s`,
-}));
+  return {
+    left: `${left}%`,
+    top: `${top}%`,
+    width: `${9 + (idx % 4) * 3}px`,
+    height: `${5 + (idx % 3) * 2}px`,
+    rotate: `${(idx * 53) % 180}deg`,
+    opacity: 0.34 + (idx % 4) * 0.1,
+    isAccent: idx % 5 === 0,
+    animationDelay: `${(idx % 7) * -0.8}s`,
+  };
+});
 
 const SYMBOLS = ["✦", "•", "✧", "·"];
 
@@ -135,41 +133,23 @@ function Index() {
         onError={() => console.error("Could not load the background music.")}
       />
       <div className="cosmic-bg absolute inset-0 z-0" />
-      <div className="andromeda-galaxy absolute z-[1] pointer-events-none" aria-hidden="true" />
-      <div className="aurora aurora-1 z-0" />
-      <div className="aurora aurora-2 z-0" />
-      <div className="stars-layer absolute inset-0 z-0" />
-      <div className="night-sky absolute inset-0 z-[1] pointer-events-none" aria-hidden="true">
-        {NIGHT_STARS.map((star, idx) => (
+      <div className="rose-garden absolute inset-0 z-[1] pointer-events-none" aria-hidden="true">
+        <span className="rose-bloom rose-bloom-large" />
+        <span className="rose-bloom rose-bloom-medium" />
+        <span className="rose-bloom rose-bloom-small" />
+        <span className="rose-bloom rose-bloom-edge" />
+        {ROSE_PETALS.map((petal, idx) => (
           <span
             key={idx}
-            className="night-star"
+            className={`rose-petal${petal.isAccent ? " rose-petal-accent" : ""}`}
             style={{
-              left: star.left,
-              top: star.top,
-              width: star.size,
-              height: star.size,
-              opacity: star.opacity,
-              animationDuration: star.duration,
-              animationDelay: star.delay,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="absolute inset-0 overflow-hidden z-[1] pointer-events-none">
-        {FIREFLIES.map((f, idx) => (
-          <span
-            key={idx}
-            className="firefly"
-            style={{
-              left: f.left,
-              bottom: f.bottom,
-              width: f.size,
-              height: f.size,
-              animationDuration: f.duration,
-              animationDelay: f.delay,
-              opacity: f.opacity,
+              left: petal.left,
+              top: petal.top,
+              width: petal.width,
+              height: petal.height,
+              opacity: petal.opacity,
+              transform: `rotate(${petal.rotate})`,
+              animationDelay: petal.animationDelay,
             }}
           />
         ))}

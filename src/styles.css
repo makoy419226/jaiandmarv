@@ -167,115 +167,85 @@
   }
 }
 
-/* Black rose night sky */
+/* Original black rose backdrop */
 .cosmic-bg {
   background:
-    radial-gradient(ellipse at 68% 18%, oklch(0.29 0.15 350 / 48%) 0%, oklch(0.16 0.08 345 / 32%) 20%, transparent 46%),
-    radial-gradient(ellipse at 18% 78%, oklch(0.2 0.13 15 / 24%) 0%, transparent 40%),
-    linear-gradient(145deg, oklch(0.055 0.025 345) 0%, oklch(0.025 0.018 350) 54%, oklch(0.018 0.012 10) 100%);
+    radial-gradient(ellipse at 5% 76%, oklch(0.2 0.1 15 / 36%) 0%, transparent 42%),
+    radial-gradient(ellipse at 94% 12%, oklch(0.2 0.08 350 / 30%) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, oklch(0.085 0.025 350 / 35%) 0%, transparent 68%),
+    linear-gradient(135deg, oklch(0.07 0.012 345) 0%, oklch(0.025 0.012 350) 58%, oklch(0.055 0.02 12) 100%);
 }
 
-.andromeda-galaxy {
-  width: clamp(520px, 58vw, 920px);
-  height: clamp(190px, 22vw, 330px);
-  top: clamp(-70px, -3vw, -20px);
-  right: clamp(-230px, -8vw, -90px);
-  border-radius: 50%;
-  transform: rotate(-18deg);
-  filter: saturate(115%);
-  opacity: 0.82;
-  background:
-    radial-gradient(ellipse at 52% 50%, oklch(0.96 0.1 350 / 90%) 0%, oklch(0.88 0.16 350 / 76%) 2%, oklch(0.72 0.2 355 / 48%) 5%, transparent 9%),
-    radial-gradient(ellipse at 54% 52%, oklch(0.82 0.18 350 / 50%) 0%, oklch(0.62 0.16 340 / 36%) 12%, transparent 28%),
-    radial-gradient(ellipse at 50% 50%, oklch(0.82 0.12 350 / 36%) 0%, oklch(0.68 0.17 10 / 28%) 28%, oklch(0.42 0.14 350 / 16%) 42%, transparent 58%);
-  box-shadow:
-    0 0 70px oklch(0.55 0.18 350 / 22%),
-    0 0 130px oklch(0.35 0.12 10 / 16%);
-  animation: galaxyFloat 18s ease-in-out infinite alternate;
-}
-
-.andromeda-galaxy::before,
-.andromeda-galaxy::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.andromeda-galaxy::before {
-  inset: 15% 4%;
-  border: clamp(12px, 2vw, 30px) solid oklch(0.68 0.16 350 / 12%);
-  border-top-color: oklch(0.76 0.18 350 / 20%);
-  border-right-color: oklch(0.7 0.16 10 / 16%);
-  border-left-color: transparent;
-  transform: rotate(8deg);
-  filter: blur(5px);
-}
-
-.andromeda-galaxy::after {
-  width: 14%;
-  height: 9%;
-  left: 50%;
-  top: 49%;
-  transform: translate(-50%, -50%);
-  background: oklch(0.98 0.1 350);
-  box-shadow:
-    0 0 15px oklch(0.98 0.1 350),
-    0 0 38px oklch(0.9 0.18 350 / 80%),
-    0 0 90px oklch(0.72 0.16 10 / 55%);
-}
-
-.aurora {
-  pointer-events: none;
-  mix-blend-mode: screen;
-  position: absolute;
-  inset: 0;
-}
-
-.aurora-1 {
-  background: radial-gradient(100% 42% at 28% 72%, oklch(0.62 0.18 350 / 13%) 0%, transparent 62%);
-  animation: auroraDrift1 18s ease-in-out infinite alternate;
-}
-
-.aurora-2 {
-  background: radial-gradient(82% 38% at 72% 38%, oklch(0.68 0.16 10 / 11%) 0%, transparent 64%);
-  animation: auroraDrift2 22s ease-in-out infinite alternate;
-}
-
-.stars-layer {
-  background-image:
-    radial-gradient(1px 1px at 15% 12%, oklch(0.96 0.04 350 / 82%) 0%, transparent 100%),
-    radial-gradient(1px 1px at 35% 28%, oklch(0.9 0.08 10 / 70%) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 55% 8%, oklch(0.98 0.03 350 / 82%) 0%, transparent 100%),
-    radial-gradient(1px 1px at 72% 45%, oklch(0.88 0.1 350 / 68%) 0%, transparent 100%),
-    radial-gradient(1px 1px at 88% 20%, oklch(0.94 0.06 15 / 76%) 0%, transparent 100%),
-    radial-gradient(1px 1px at 25% 65%, oklch(0.92 0.07 350 / 65%) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 62% 72%, oklch(0.96 0.04 10 / 74%) 0%, transparent 100%),
-    radial-gradient(1px 1px at 40% 88%, oklch(0.9 0.1 350 / 68%) 0%, transparent 100%),
-    radial-gradient(2px 2px at 90% 75%, oklch(0.96 0.04 350 / 70%) 0%, transparent 100%),
-    radial-gradient(1px 1px at 78% 90%, oklch(0.94 0.08 5 / 72%) 0%, transparent 100%);
-  animation: starsTwinkle 8s ease-in-out infinite alternate;
-}
-
-.night-sky {
+.rose-garden {
   overflow: hidden;
 }
 
-.night-star {
+.rose-bloom {
   position: absolute;
-  display: block;
+  width: clamp(54px, 8vw, 124px);
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: oklch(0.98 0.05 350);
-  box-shadow: 0 0 7px oklch(0.9 0.14 350 / 70%);
-  animation: nightStarTwinkle ease-in-out infinite alternate;
+  background:
+    radial-gradient(ellipse 27% 40% at 50% 20%, oklch(0.58 0.19 18 / 95%) 0%, oklch(0.24 0.1 350 / 94%) 74%, transparent 100%),
+    radial-gradient(ellipse 27% 40% at 78% 39%, oklch(0.5 0.17 12 / 94%) 0%, oklch(0.2 0.09 350 / 94%) 74%, transparent 100%),
+    radial-gradient(ellipse 27% 40% at 67% 72%, oklch(0.56 0.19 18 / 95%) 0%, oklch(0.23 0.1 350 / 94%) 74%, transparent 100%),
+    radial-gradient(ellipse 27% 40% at 33% 72%, oklch(0.47 0.16 10 / 94%) 0%, oklch(0.18 0.08 350 / 94%) 74%, transparent 100%),
+    radial-gradient(ellipse 27% 40% at 22% 39%, oklch(0.54 0.19 18 / 95%) 0%, oklch(0.22 0.09 350 / 94%) 74%, transparent 100%),
+    radial-gradient(circle at 50% 50%, oklch(0.12 0.04 350) 0% 10%, oklch(0.56 0.19 16 / 95%) 12% 19%, transparent 22%);
+  filter: drop-shadow(0 3px 8px oklch(0.45 0.18 12 / 30%));
+  opacity: 0.56;
 }
 
-.firefly {
+.rose-bloom::before {
+  content: "";
   position: absolute;
-  border-radius: 9999px;
-  background: oklch(0.84 0.1 350);
-  box-shadow: 0 0 8px var(--primary-glow);
-  animation: fireflyRise linear infinite;
+  inset: 42%;
+  border: 1px solid oklch(0.12 0.04 350 / 85%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px oklch(0.65 0.18 15 / 25%), 0 0 8px oklch(0.72 0.18 15 / 35%);
+}
+
+.rose-bloom-large {
+  left: 4%;
+  bottom: 10%;
+  width: clamp(104px, 15vw, 220px);
+  opacity: 0.82;
+}
+
+.rose-bloom-medium {
+  right: 6%;
+  top: 7%;
+  width: clamp(84px, 12vw, 176px);
+  opacity: 0.74;
+}
+
+.rose-bloom-small {
+  left: 37%;
+  top: 34%;
+  width: clamp(48px, 7vw, 98px);
+  opacity: 0.38;
+}
+
+.rose-bloom-edge {
+  right: 27%;
+  top: 18%;
+  width: clamp(48px, 6vw, 86px);
+  opacity: 0.42;
+}
+
+.rose-petal {
+  position: absolute;
+  display: block;
+  border: 1px solid oklch(0.72 0.12 15 / 24%);
+  border-radius: 85% 12% 75% 18%;
+  background: linear-gradient(135deg, oklch(0.42 0.1 350), oklch(0.12 0.025 345) 70%);
+  box-shadow: 0 2px 6px oklch(0.01 0.01 350 / 55%);
+  animation: petalFloat 7s ease-in-out infinite alternate;
+}
+
+.rose-petal-accent {
+  background: linear-gradient(135deg, oklch(0.76 0.19 18), oklch(0.34 0.14 8) 74%);
+  box-shadow: 0 0 8px oklch(0.6 0.18 12 / 32%);
 }
 
 /* Sealed glass lock & dialpad */
@@ -474,32 +444,9 @@
   border-radius: 10px;
 }
 
-@keyframes auroraDrift1 {
-  0% { opacity: 0.6; transform: translate(0, 0) scale(1); }
-  100% { opacity: 0.9; transform: translate(4%, -4%) scale(1.08); }
-}
-@keyframes auroraDrift2 {
-  0% { opacity: 0.7; transform: translate(0, 0) scale(1); }
-  100% { opacity: 0.45; transform: translate(-4%, 3%) scale(1.06); }
-}
-@keyframes starsTwinkle {
-  0% { opacity: 0.55; }
-  100% { opacity: 1; }
-}
-@keyframes galaxyFloat {
-  0% { transform: rotate(-18deg) translate3d(0, 0, 0) scale(1); }
-  100% { transform: rotate(-16deg) translate3d(-12px, 7px, 0) scale(1.025); }
-}
-@keyframes nightStarTwinkle {
-  0% { opacity: 0.25; transform: scale(0.72); }
-  55% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0.45; transform: scale(0.82); }
-}
-@keyframes fireflyRise {
-  0% { transform: translateY(0) translateX(0); opacity: 0; }
-  15% { opacity: 0.55; }
-  85% { opacity: 0.45; }
-  100% { transform: translateY(-108vh) translateX(24px); opacity: 0; }
+@keyframes petalFloat {
+  from { translate: 0 0; }
+  to { translate: 0 -7px; }
 }
 @keyframes organicRedPulse {
   0% { opacity: 0.25; box-shadow: 0 0 3px var(--primary-glow); }
