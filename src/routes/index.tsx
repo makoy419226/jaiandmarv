@@ -126,7 +126,7 @@ function Index() {
 
           <div
             id="story"
-            className="heritage-stage absolute inset-0 z-10 flex w-full items-center justify-center"
+            className={`heritage-stage absolute inset-0 z-10 flex w-full items-center justify-center${stage === 5 ? " letter-stage-container" : ""}`}
           >
             {stage === 1 && <OpeningStage onNext={() => setStage(2)} />}
             {stage === 2 && <IntroStage onNext={() => setStage(3)} />}

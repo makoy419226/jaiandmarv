@@ -66,11 +66,11 @@ export function MessageStage({ onRestart }: MessageStageProps) {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto px-5 flex flex-col items-center">
+    <div className="letter-stage w-full max-w-3xl mx-auto flex flex-col items-center">
       <motion.div
         initial={{ opacity: 0, y: -18 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-8 flex flex-col gap-1.5 text-center"
+        className="mb-4 flex flex-col gap-1.5 text-center"
       >
         <h1 className="crimson-title-gradient font-display text-2xl sm:text-3xl font-semibold tracking-wider">
           A Letter, Just For You
@@ -104,14 +104,14 @@ export function MessageStage({ onRestart }: MessageStageProps) {
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="heritage-letter w-full rounded-[28px] border border-primary/35 bg-card/85 backdrop-blur-xl p-6 shadow-2xl"
+            className="heritage-letter w-full rounded-[28px] border border-primary/35 bg-card/85 backdrop-blur-xl p-4 sm:p-5 shadow-2xl"
           >
-            <div className="custom-scrollbar max-h-64 overflow-y-auto pr-2 font-serif text-base sm:text-lg leading-relaxed text-foreground/90 whitespace-pre-line">
+            <div className="letter-paper-copy whitespace-pre-line">
               {typed}
               {typed.length < LOVE_LETTER.length && <span className="soft-cursor">|</span>}
             </div>
 
-            <div className="flex gap-3 mt-6">
+            <div className="flex gap-3 mt-4">
               <motion.button
                 type="button"
                 onClick={triggerCelebrate}
