@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
 import memory5 from "@/assets/memory-5.jpeg";
 import memory6 from "@/assets/memory-6.jpeg";
 import memory7 from "@/assets/memory-7.jpeg";
@@ -25,30 +26,86 @@ interface GalleryStageProps {
 }
 
 const MEMORIES = [
-  { src: memory5, caption: "Memory 1", width: 1280, height: 1280 },
-  { src: memory6, caption: "Memory 2", width: 853, height: 1280 },
-  { src: memory7, caption: "Memory 3", width: 853, height: 1280 },
-  { src: memory8, caption: "Memory 4", width: 960, height: 1280 },
-  { src: memory9, caption: "Memory 5", width: 960, height: 1280 },
-  { src: memory10, caption: "Memory 6", width: 1280, height: 960 },
-  { src: memory11, caption: "Memory 7", width: 1280, height: 960 },
-  { src: memory12, caption: "Memory 8", width: 960, height: 1280 },
-  { src: memory13, caption: "Memory 9", width: 1280, height: 960 },
-  { src: memory14, caption: "Memory 10", width: 1280, height: 960 },
-  { src: memory15, caption: "Memory 11", width: 960, height: 1280 },
-  { src: memory16, caption: "Memory 12", width: 828, height: 552 },
-  { src: memory17, caption: "Memory 13", width: 1280, height: 864 },
-  { src: memory18, caption: "Memory 14", width: 1280, height: 1280 },
-  { src: memory19, caption: "Memory 15", width: 853, height: 1280 },
-  { src: memory20, caption: "Memory 16", width: 960, height: 1280 },
-  { src: memory21, caption: "Memory 17", width: 960, height: 1280 },
-  { src: memory22, caption: "Memory 18", width: 960, height: 1280 },
-  { src: memory23, caption: "Memory 19", width: 1280, height: 960 },
+  {
+    src: memory5,
+    caption: "A little closer to the sky at the Burj Khalifa.",
+    width: 1280,
+    height: 1280,
+  },
+  { src: memory6, caption: "The way we look at each other says it all.", width: 853, height: 1280 },
+  { src: memory7, caption: "A quiet hug, with nowhere else to be.", width: 853, height: 1280 },
+  {
+    src: memory8,
+    caption: "Double the love, plus our two favorite little troublemakers.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory9,
+    caption: "A night out together, with the cats along for the memories.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory10,
+    caption: "Dressed up and stealing the spotlight together.",
+    width: 1280,
+    height: 960,
+  },
+  { src: memory11, caption: "One sweet kiss, one favorite person.", width: 1280, height: 960 },
+  { src: memory12, caption: "Turning the city upside down together.", width: 960, height: 1280 },
+  {
+    src: memory13,
+    caption: "Proof our dates are never short on silliness.",
+    width: 1280,
+    height: 960,
+  },
+  {
+    src: memory14,
+    caption: "Home is wherever we end up cuddled together.",
+    width: 1280,
+    height: 960,
+  },
+  {
+    src: memory15,
+    caption: "A little holiday magic, wrapped in each other's arms.",
+    width: 960,
+    height: 1280,
+  },
+  { src: memory16, caption: "A timeless kind of closeness.", width: 828, height: 552 },
+  {
+    src: memory17,
+    caption: "Our story, captured in a late-night snapshot.",
+    width: 1280,
+    height: 864,
+  },
+  { src: memory18, caption: "Our little family, paws and all.", width: 1280, height: 1280 },
+  { src: memory19, caption: "Four frames, countless reasons to laugh.", width: 853, height: 1280 },
+  {
+    src: memory20,
+    caption: "Even a quick snap together becomes a keepsake.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory21,
+    caption: "Date-day adventures and colorful little corners.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory22,
+    caption: "Dinner tastes better when shared with you.",
+    width: 960,
+    height: 1280,
+  },
+  { src: memory23, caption: "My favorite view: you, right beside me.", width: 1280, height: 960 },
 ];
 
 export function GalleryStage({ onNext }: GalleryStageProps) {
   const [interactionPaused, setInteractionPaused] = useState(false);
   const [mouseDragging, setMouseDragging] = useState(false);
+  const [activeMemory, setActiveMemory] = useState<(typeof MEMORIES)[number] | null>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
   const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragStartRef = useRef<{ pointerId: number; x: number; scrollLeft: number } | null>(null);
@@ -59,6 +116,16 @@ export function GalleryStage({ onNext }: GalleryStageProps) {
     },
     [],
   );
+
+  useEffect(() => {
+    if (!activeMemory) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveMemory(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeMemory]);
 
   const pauseForInteraction = () => {
     if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
@@ -146,13 +213,20 @@ export function GalleryStage({ onNext }: GalleryStageProps) {
               className={`memories-marquee-group${copy === 1 ? " memories-marquee-duplicate" : ""}`}
             >
               {MEMORIES.map((item) => (
-                <article
+                <button
+                  type="button"
                   key={`${copy}-${item.caption}`}
-                  className="relative h-[300px] w-[220px] shrink-0 overflow-hidden rounded-2xl border border-primary/40 bg-card shadow-2xl sm:h-[335px] sm:w-[250px]"
+                  disabled={copy === 1}
+                  aria-label={`View memory: ${item.caption}`}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setActiveMemory(item);
+                  }}
+                  className="relative h-[300px] w-[220px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-primary/40 bg-card p-0 text-left shadow-2xl transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-[335px] sm:w-[250px]"
                 >
                   <img
                     src={item.src}
-                    alt={item.caption}
+                    alt=""
                     loading="lazy"
                     width={item.width}
                     height={item.height}
@@ -163,7 +237,7 @@ export function GalleryStage({ onNext }: GalleryStageProps) {
                       {item.caption}
                     </p>
                   </div>
-                </article>
+                </button>
               ))}
             </div>
           ))}
@@ -182,6 +256,49 @@ export function GalleryStage({ onNext }: GalleryStageProps) {
       >
         Read My Letter ✦
       </motion.button>
+
+      <AnimatePresence>
+        {activeMemory && (
+          <motion.div
+            className="memory-lightbox fixed inset-0 z-[60] flex items-center justify-center bg-background/75 p-5"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Selected memory"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveMemory(null)}
+          >
+            <motion.div
+              className="relative flex max-h-full w-full max-w-3xl flex-col items-center"
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setActiveMemory(null)}
+                aria-label="Close selected memory"
+                className="absolute -right-2 -top-2 z-10 rounded-full border border-primary/40 bg-card/90 p-2 text-foreground shadow-lg backdrop-blur-md transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:-right-4 sm:-top-4"
+              >
+                <X size={20} />
+              </button>
+              <img
+                src={activeMemory.src}
+                alt={activeMemory.caption}
+                width={activeMemory.width}
+                height={activeMemory.height}
+                className="max-h-[70vh] max-w-full rounded-2xl border border-primary/35 object-contain shadow-2xl"
+              />
+              <p className="mt-4 max-w-xl text-center font-serif text-lg italic leading-relaxed text-foreground sm:text-xl">
+                {activeMemory.caption}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.section>
   );
 }

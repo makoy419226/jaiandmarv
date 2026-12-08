@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import memoryThirteen from "@/assets/memory-17.jpeg";
+import memoryFive from "@/assets/memory-5.jpeg";
 
 interface IntroStageProps {
   onNext: () => void;
@@ -35,7 +35,7 @@ export function IntroStage({ onNext }: IntroStageProps) {
           <div className="orb-ring -inset-1.5" />
           <div className="orb-ring -inset-3.5 [animation-delay:1s]" />
           <motion.img
-            src={memoryThirteen}
+            src={memoryFive}
             alt="Jaira and Marvin with their cats"
             width={960}
             height={1280}

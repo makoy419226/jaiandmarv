@@ -1,6 +1,7 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
+import { Volume2, VolumeX } from "lucide-react";
 import { LoaderStage } from "@/components/anniversary/LoaderStage";
 import { IntroStage } from "@/components/anniversary/IntroStage";
 import { AnniversaryStage } from "@/components/anniversary/AnniversaryStage";
@@ -48,11 +49,59 @@ const FIREFLIES = Array.from({ length: 24 }, (_, idx) => ({
   opacity: 0.2 + (idx % 4) * 0.08,
 }));
 
+const NIGHT_STARS = Array.from({ length: 90 }, (_, idx) => ({
+  left: `${(idx * 47 + 11) % 100}%`,
+  top: `${(idx * 29 + (idx % 7) * 5) % 94}%`,
+  size: `${idx % 11 === 0 ? 2.2 : idx % 5 === 0 ? 1.5 : 0.8 + (idx % 3) * 0.18}px`,
+  opacity: 0.35 + (idx % 6) * 0.1,
+  duration: `${3.2 + (idx % 8) * 0.65}s`,
+  delay: `${(idx % 10) * -0.6}s`,
+}));
+
 const SYMBOLS = ["✦", "•", "✧", "·"];
 
 function Index() {
   const [stage, setStage] = useState(1);
   const [bursts, setBursts] = useState<BurstParticle[]>([]);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const attemptMusicPlayback = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    void audio.play().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === "NotAllowedError") return;
+      console.error("Could not play the background music.", error);
+    });
+  }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const handlePlay = () => setIsMusicPlaying(true);
+    const handlePause = () => setIsMusicPlaying(false);
+    audio.addEventListener("play", handlePlay);
+    audio.addEventListener("pause", handlePause);
+    attemptMusicPlayback();
+
+    return () => {
+      audio.removeEventListener("play", handlePlay);
+      audio.removeEventListener("pause", handlePause);
+    };
+  }, [attemptMusicPlayback]);
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      attemptMusicPlayback();
+    } else {
+      audio.pause();
+    }
+  };
 
   const handleCanvasClick = (e: React.MouseEvent<HTMLElement>) => {
     const now = Date.now();
@@ -78,10 +127,35 @@ function Index() {
       onClick={handleCanvasClick}
       className="w-screen h-screen overflow-hidden relative select-none"
     >
+      <audio
+        ref={audioRef}
+        src="/with-a-smile.mp3"
+        loop
+        preload="auto"
+        onError={() => console.error("Could not load the background music.")}
+      />
       <div className="cosmic-bg absolute inset-0 z-0" />
+      <div className="andromeda-galaxy absolute z-[1] pointer-events-none" aria-hidden="true" />
       <div className="aurora aurora-1 z-0" />
       <div className="aurora aurora-2 z-0" />
       <div className="stars-layer absolute inset-0 z-0" />
+      <div className="night-sky absolute inset-0 z-[1] pointer-events-none" aria-hidden="true">
+        {NIGHT_STARS.map((star, idx) => (
+          <span
+            key={idx}
+            className="night-star"
+            style={{
+              left: star.left,
+              top: star.top,
+              width: star.size,
+              height: star.size,
+              opacity: star.opacity,
+              animationDuration: star.duration,
+              animationDelay: star.delay,
+            }}
+          />
+        ))}
+      </div>
 
       <div className="absolute inset-0 overflow-hidden z-[1] pointer-events-none">
         {FIREFLIES.map((f, idx) => (
@@ -143,6 +217,19 @@ function Index() {
       <div className="fixed bottom-3 right-4 text-[10px] uppercase tracking-[3px] text-primary/30 z-30 pointer-events-none">
         Jaira &amp; Marvin • Dec 25
       </div>
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation();
+          toggleMusic();
+        }}
+        aria-label={isMusicPlaying ? "Pause background music" : "Play background music"}
+        aria-pressed={isMusicPlaying}
+        className="fixed bottom-4 left-4 z-50 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card/80 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        {isMusicPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
+        {isMusicPlaying ? "Music on" : "Play music"}
+      </button>
     </main>
   );
 }
