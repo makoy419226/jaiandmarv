@@ -20,6 +20,18 @@ import memory20 from "@/assets/memory-20.jpeg";
 import memory21 from "@/assets/memory-21.jpeg";
 import memory22 from "@/assets/memory-22.jpeg";
 import memory23 from "@/assets/memory-23.jpeg";
+import memory24 from "@/assets/memory-24.jpeg";
+import memory25 from "@/assets/memory-25.jpeg";
+import memory26 from "@/assets/memory-26.jpeg";
+import memory27 from "@/assets/memory-27.jpeg";
+import memory28 from "@/assets/memory-28.jpeg";
+import memory29 from "@/assets/memory-29.jpeg";
+import memory30 from "@/assets/memory-30.jpeg";
+import memory31 from "@/assets/memory-31.jpeg";
+import memory32 from "@/assets/memory-32.jpeg";
+import memory33 from "@/assets/memory-33.jpeg";
+import memory34 from "@/assets/memory-34.jpeg";
+import memory35 from "@/assets/memory-35.jpeg";
 
 interface GalleryStageProps {
   onNext: () => void;
@@ -100,6 +112,78 @@ const MEMORIES = [
     height: 1280,
   },
   { src: memory23, caption: "My favorite view: you, right beside me.", width: 1280, height: 960 },
+  {
+    src: memory24,
+    caption: "Kayaking through the bright blue lagoons, side by side.",
+    width: 1280,
+    height: 960,
+  },
+  {
+    src: memory25,
+    caption: "A little flower, a big smile, and a moment to remember.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory26,
+    caption: "Dressed up, holding close, and celebrating our love.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory27,
+    caption: "Sea breeze, life jackets, and my favorite travel buddy.",
+    width: 1280,
+    height: 960,
+  },
+  {
+    src: memory28,
+    caption: "A few snapshots of laughter, gentle cuddles, and being silly together.",
+    width: 720,
+    height: 1280,
+  },
+  {
+    src: memory29,
+    caption: "Taking a quiet pause together beneath the trees.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory30,
+    caption: "Sunshine, sea views, and a moment in your arms.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory31,
+    caption: "Turning dinner into our own little comedy show.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory32,
+    caption: "A warm goodbye hug before our next adventure.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory33,
+    caption: "Wandering hand in hand through colorful streets.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory34,
+    caption: "One mirror, two smiles, and a day out together.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: memory35,
+    caption: "Rolling through date night, always finding our balance together.",
+    width: 960,
+    height: 1280,
+  },
 ];
 
 export function GalleryStage({ onNext }: GalleryStageProps) {

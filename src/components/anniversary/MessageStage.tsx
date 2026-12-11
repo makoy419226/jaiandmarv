@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import { EnvelopeArt } from "@/components/anniversary/EnvelopeArt";
+import anniversaryGif from "@/assets/anniversary-video.gif";
 
 interface MessageStageProps {
   onRestart: () => void;
@@ -79,6 +80,14 @@ export function MessageStage({ onRestart }: MessageStageProps) {
           {opened ? "December 25 • Forever Yours" : "Tap the seal to open your letter..."}
         </p>
       </motion.div>
+
+      {opened && (
+        <img
+          src={anniversaryGif}
+          alt="Anniversary video for Marvin and Jaira"
+          className="mb-4 max-h-[34vh] max-w-full rounded-2xl border border-primary/35 bg-background/70 object-contain shadow-xl"
+        />
+      )}
 
       <AnimatePresence mode="wait">
         {!opened ? (
