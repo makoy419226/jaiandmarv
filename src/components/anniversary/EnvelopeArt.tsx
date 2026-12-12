@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import rosePhoto from "@/assets/rose-flower.jpg";
 
 interface EnvelopeArtProps {
   isOpen?: boolean;
@@ -6,29 +7,9 @@ interface EnvelopeArtProps {
 
 function FlowerSprig({ side }: { side: "left" | "right" }) {
   return (
-    <svg
-      className={`letter-flower letter-flower-${side}`}
-      viewBox="0 0 150 190"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path d="M76 188C82 147 74 111 53 73M77 164C98 142 112 121 119 95M71 145C49 130 34 113 27 91" />
-      <path d="M70 154C51 132 40 127 26 126C38 143 52 151 70 154Z" />
-      <path d="M91 141C103 119 113 114 128 111C120 129 108 138 91 141Z" />
-      <path d="M54 111C42 91 30 85 15 83C22 101 35 108 54 111Z" />
-      <g className="letter-flower-bloom">
-        <path d="M48 72C34 57 42 39 55 42C56 25 76 25 79 42C96 35 106 52 92 66C102 79 88 93 74 84C61 97 43 88 48 72Z" />
-        <circle cx="70" cy="65" r="8" />
-      </g>
-      <g className="letter-flower-bloom letter-flower-bloom-small">
-        <path d="M109 94C99 83 105 70 115 73C116 60 131 60 133 73C146 68 152 81 142 91C149 101 139 112 128 105C118 114 105 107 109 94Z" />
-        <circle cx="127" cy="91" r="6" />
-      </g>
-      <g className="letter-flower-bloom letter-flower-bloom-pink">
-        <path d="M17 86C5 73 12 59 23 62C24 48 40 48 42 62C56 56 63 71 52 82C60 94 48 105 36 97C26 108 12 100 17 86Z" />
-        <circle cx="35" cy="82" r="6" />
-      </g>
-    </svg>
+    <div className={`letter-flower letter-flower-${side}`} aria-hidden="true">
+      <img src={rosePhoto} alt="" />
+    </div>
   );
 }
 

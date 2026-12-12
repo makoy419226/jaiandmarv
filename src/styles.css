@@ -640,47 +640,42 @@ body {
 .letter-flower {
   position: absolute;
   z-index: 2;
+  height: clamp(145px, 30vw, 190px);
   width: clamp(105px, 22vw, 155px);
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 10px 12px oklch(0 0 0 / 30%));
+  overflow: hidden;
+  transform-origin: 50% 88%;
+  animation: letter-flower-sway 5.5s ease-in-out infinite;
+}
+.letter-flower img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 8% 52%;
+  -webkit-mask-image: radial-gradient(ellipse at 42% 50%, #000 42%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 42% 50%, #000 42%, transparent 78%);
+  filter: saturate(1.15) drop-shadow(0 10px 12px oklch(0 0 0 / 30%));
 }
 .letter-flower-left {
   left: 0;
   bottom: 12px;
-  transform: rotate(-8deg);
 }
 .letter-flower-right {
   right: 0;
   bottom: 8px;
-  transform: scaleX(-1) rotate(-8deg);
+  animation-delay: -2.75s;
 }
-.letter-flower > path:first-child {
-  fill: none;
-  stroke: oklch(0.57 0.08 135);
-  stroke-width: 2.4;
+.letter-flower-right img {
+  transform: scaleX(-1);
 }
-.letter-flower > path:not(:first-child) {
-  fill: oklch(0.4 0.09 135);
-  stroke: oklch(0.56 0.08 135);
-  stroke-width: 1.4;
-}
-.letter-flower-bloom path {
-  fill: oklch(0.91 0.04 28);
-  stroke: oklch(0.78 0.08 18);
-  stroke-width: 1.1;
-}
-.letter-flower-bloom circle {
-  fill: oklch(0.78 0.13 68);
-}
-.letter-flower-bloom-small path {
-  fill: oklch(0.95 0.025 70);
-}
-.letter-flower-bloom-pink path {
-  fill: oklch(0.75 0.12 15);
-}
-.letter-flower-bloom-pink circle {
-  fill: oklch(0.86 0.1 40);
+@keyframes letter-flower-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2deg) translateY(-4px);
+  }
 }
 .letter-envelope {
   position: relative;
@@ -914,6 +909,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .letter-flower {
+    animation: none;
+  }
   .heritage-stage .memories-marquee-track {
     animation: none !important;
   }
