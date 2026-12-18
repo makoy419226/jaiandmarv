@@ -8,13 +8,15 @@ interface MessageStageProps {
   onRestart: () => void;
 }
 
-const LOVE_LETTER = `Happy Anniversary, Marvin & Jaira ♡
-
-Since December 25, 2019, every day with you has been the warmest chapter of my life. Your laughter turns ordinary moments into my favorite memories, and your love makes everything feel like home.
-
-Thank you for choosing me, holding my hand through every season, and filling our story with so much grace and joy.
-
-Here's to forever — Happy December 25, my love. ♡`;
+const LOVE_LETTER = `Hello, stranger! ❤️
+It's that day agaaain! And as always, it will forever be one of the most wonderful times of the year!
+It hasn’t been an easy one, but it will always be worth it. We've had our fair share of disagreements, challenges, and moments when things weren't always easy, but somehow, we still manage to choose each other. And I think that's one of the things I'll always be grateful for.
+I'm beyond happy that we've made it this far and that we're finally here, together, literally building our life and starting to turn our plans into reality. There's something so special about being able to experience all these things with you.
+We may be celebrating Christmas in a different set-up this time, but one thing is for sure: you will never be alone in celebrating our special day. And here we are again, going into another year together. I get to welcome 2027 with the man I've loved since 2019, and I honestly wouldn't have it any other way.
+You will always be the last person I will ever want in this lifetime. As always, if it's not you, it's no one else.
+Here's to us, to the life we're building, to the plans we're making, and to all the beautiful things still waiting for us.
+Merry Christmas and happy anniversary! ❤️
+I love youuu so much!`;
 
 export function MessageStage({ onRestart }: MessageStageProps) {
   const [unsealing, setUnsealing] = useState(false);
